@@ -1,5 +1,81 @@
 html, body, #root {
   height: 100%;
   margin: 0;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 * { box-sizing: border-box; }
+
+.fis-score-card {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1000;
+  user-select: none;
+}
+
+.fis-title-card {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.4;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.fis-source-card {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 1000;
+  user-select: none;
+}
+
+@media (max-width: 767px) {
+  .fis-score-card {
+    top: calc(10px + env(safe-area-inset-top));
+    left: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .fis-source-card {
+    top: calc(10px + env(safe-area-inset-top));
+    bottom: auto;
+    right: 10px;
+    font-size: 12px;
+    text-align: right;
+  }
+  .fis-title-card {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    padding: 8px 16px;
+    font-size: clamp(14px, 4.2vw, 18px);
+    max-width: calc(100vw - 24px);
+  }
+}

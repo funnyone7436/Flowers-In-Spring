@@ -49,7 +49,7 @@ export default function App() {
   const activeMotion = isGameActive ? motionValue : 0
 
   return (
-    <>
+    <div style={{ width: '100vw', height: '100dvh', minHeight: '100%', position: 'relative', touchAction: 'none' }}>
       <Leva hidden={true} />
       
       <AppUI motionValue={activeMotion} isGameActive={isGameActive}/>
@@ -104,6 +104,6 @@ export default function App() {
           <CarSmoke carRef={carRef} motionValue={activeMotion} />
         </Suspense>
       </Canvas>
-    </>
+    </div>
   )
 }

@@ -67,21 +67,12 @@ export default function AppUI({ motionValue, isGameActive }) {
   return (
     <>
       {/* Top-left: Score + Game Over */}
-      <div style={{
-        position: 'absolute',
-        top: 10,
-        left: 10,
-        backgroundColor: 'rgba(0,0,0,0.7)',
-        color: 'white',
-        padding: '10px 15px',
-        borderRadius: '12px',
-        fontSize: `${BASE_FONT_SIZE}px`, 
-        display: 'flex',
-        alignItems: 'center',
-        gap: '12px',
-        border: !isGameActive ? '1px solid #ffd700' : '1px solid rgba(255,255,255,0.1)',
-        zIndex: 1000
-      }}>
+      <div
+        className="fis-score-card"
+        style={{
+          border: !isGameActive ? '1px solid #ffd700' : '1px solid rgba(255,255,255,0.1)',
+        }}
+      >
         <div style={{ fontWeight: 'bold' }}>Score: {score}</div>
         
         {!isGameActive && (
@@ -97,41 +88,13 @@ export default function AppUI({ motionValue, isGameActive }) {
         )}
       </div>
 
-	<div style={{
-		position: 'absolute',
-		bottom: 10,
-		left: '50%',
-		transform: 'translateX(-50%)',
-		backgroundColor: 'rgba(0,0,0,0.6)',
-		color: 'white',
-		padding: '10px 20px',
-		borderRadius: '12px',
-		fontSize: '18px',
-		fontWeight: 'bold',
-		zIndex: 1000,
-		// Add these three lines to create the two-line layout:
-		display: 'flex',
-		flexDirection: 'column',
-		alignItems: 'center',
-		textAlign: 'center',
-		lineHeight: '1.4'
-	}}>
-		<div style={{ fontSize: '18px', opacity: 0.9 }}>Jump for Joy, Bloom for Spring! </div>
-	</div>
+      <div className="fis-title-card">
+        <div style={{ opacity: 0.9 }}>Jump for Joy, Bloom for Spring!</div>
+      </div>
 
-      <div style={{
-        position: 'absolute',
-        bottom: 10,
-        right: 10,
-        backgroundColor: 'rgba(0,0,0,0.6)',
-        color: 'white',
-        padding: '6px 10px',
-        borderRadius: '8px',
-        fontSize: '14px',
-        zIndex: 1000
-      }}>
+      <div className="fis-source-card">
         <div>🔐 No worries, just fun!</div>
-        <a href="https://github.com/funnyone7436/Flowers-In-Spring" target="_blank" style={{ color: '#61dafb' }}>🔍 View full source</a>
+        <a href="https://github.com/funnyone7436/Flowers-In-Spring" target="_blank" rel="noreferrer" style={{ color: '#61dafb' }}>🔍 View full source</a>
       </div>
     </>
   )
